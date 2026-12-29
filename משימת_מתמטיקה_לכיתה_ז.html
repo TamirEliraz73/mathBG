@@ -1,0 +1,2763 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="riso">
+  <title>מנהלים את דמי הכיס! — משימה מתמטית אינטראקטיבית לכיתה ז'</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Heebo:wght@100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Riso) */
+      --background: #f7f3ea;
+      --surface-container-low: #ffffff;
+      --surface-container: #efe8d8;
+      --surface-container-high: #fff8b3;
+
+      /* Ink */
+      --on-surface: #1d2a5a;
+      --on-surface-variant: #3d4775;
+
+      /* Rules */
+      --outline: #1d2a5a;
+      --outline-variant: #c3c6d9;
+
+      /* Accents */
+      --primary: #006aa8;
+      --on-primary: #ffffff;
+      --primary-container: #ffe800;
+      --on-primary-container: #1d2a5a;
+      --secondary: #ff52b4;
+      --tertiary: #d00074;
+      --error: #c0262d;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #0d6e66;
+      --positive-surface: #e2f3f0;
+      --error-surface: #fdebec;
+      --warning: #9a5b00;
+      --warning-surface: #fff3d6;
+      --focus: var(--primary);
+
+      /* Data series */
+      --data-1: #0078bf;
+      --data-2: #d00074;
+      --data-3: #1d2a5a;
+      --data-4: #d9531e;
+      --data-context: #b4b8cc;
+
+      /* Fonts (Heebo added for crisp Hebrew alongside Archivo / Work Sans / Space Mono) */
+      --font-headline: 'Heebo', 'Archivo', sans-serif;
+      --font-body: 'Heebo', 'Work Sans', sans-serif;
+      --font-label: 'Space Mono', 'Heebo', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --misregister: 3px 2px 0 rgb(255 82 180 / 0.85);
+      --ink-border: 2px solid var(--outline);
+      --hairline-border: 1px solid var(--outline-variant);
+      --offset-pink: 5px 5px 0 var(--secondary);
+      --offset-blue: 5px 5px 0 var(--primary);
+      --offset-sm: 3px 3px 0 var(--primary);
+      --offset-sm-pink: 3px 3px 0 var(--secondary);
+      --focus-ring: 0 0 0 3px var(--focus);
+      --halftone: radial-gradient(rgb(29 42 90 / 0.07) 1px, transparent 1.2px);
+      --halftone-size: 6px 6px;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.25rem, 1.35rem + 3.6vw, 4rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.22vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      background-image: var(--halftone);
+      background-size: var(--halftone-size);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      font-weight: 400;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* KaTeX BiDi protection */
+    .katex {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-size: 1.04em;
+    }
+
+    /* Typography helpers */
+    .misregister {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      color: var(--primary);
+      text-shadow: var(--misregister);
+      line-height: 1.1;
+      letter-spacing: 0;
+      margin: 0;
+    }
+
+    .display-title {
+      font-size: var(--display-size);
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .prose-limit {
+      max-width: 65ch;
+    }
+
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      line-height: 1.3;
+      letter-spacing: 0;
+    }
+
+    .stamp-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--ink-border);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .highlight-flood {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-xs);
+      font-weight: 700;
+      border-radius: var(--rounded);
+    }
+
+    /* Riso Ink Blocks */
+    .ink-block {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+    }
+
+    .ink-block-alt {
+      background: var(--surface-container-high);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+    }
+
+    .ink-panel-recessed {
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    /* Key figure cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .kpi-tile:nth-child(even) {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.75rem, 1.35rem + 1.3vw, 2.5rem);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .kpi-note {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm);
+    }
+    .btn-primary:hover {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+    .btn-primary:active {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-sm);
+    }
+    .btn-secondary:hover {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+    .btn-secondary:active {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm-pink);
+    }
+    .btn-outline:hover {
+      background: var(--surface-container);
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--secondary);
+    }
+    .btn-outline:active {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn-chip {
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-chip:hover {
+      background: var(--primary-container);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Header & navigation */
+    .masthead {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: 2px solid var(--outline);
+    }
+
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      padding: 3px;
+      gap: 3px;
+      box-shadow: var(--offset-sm-pink);
+    }
+
+    .mode-btn {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border: none;
+      border-radius: 2px;
+      background: transparent;
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--primary-container);
+      box-shadow: var(--offset-sm);
+    }
+    .jump-link.is-done {
+      background: var(--positive-surface);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    /* Section framing */
+    .mission-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: 2px solid var(--outline);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .two-col-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .two-col-even {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .three-col-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Inputs & labels */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      display: block;
+    }
+
+    .field-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    .text-input, .textarea-input, .select-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-weight: 600;
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .text-input:focus, .textarea-input:focus, .select-input:focus {
+      outline: none;
+      box-shadow: var(--focus-ring), var(--offset-sm);
+    }
+
+    .text-input.is-valid {
+      background: var(--positive-surface);
+      box-shadow: 0 0 0 2px var(--positive);
+    }
+
+    .text-input.is-invalid {
+      background: var(--error-surface);
+      box-shadow: 0 0 0 2px var(--error);
+    }
+
+    .textarea-input {
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .math-input {
+      direction: ltr;
+      text-align: left;
+      font-family: var(--font-label);
+    }
+
+    /* Range slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      background: var(--secondary);
+      border: var(--ink-border);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      background: var(--secondary);
+      border: var(--ink-border);
+      cursor: pointer;
+    }
+
+    /* Feedback banners */
+    .feedback-box {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      font-weight: 600;
+      display: none;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+    .feedback-box.is-visible {
+      display: flex;
+    }
+    .feedback-box.is-success {
+      background: var(--positive-surface);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .feedback-box.is-error {
+      background: var(--error-surface);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .feedback-box.is-info {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* Teacher / Guidance box */
+    .teacher-panel {
+      display: none;
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-right: 6px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      gap: var(--space-xs);
+    }
+    body.teacher-mode .teacher-panel {
+      display: grid;
+    }
+
+    .teacher-tag {
+      display: inline-block;
+      width: fit-content;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Collapsible details */
+    details.riso-details {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.riso-details summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--primary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+    }
+    details.riso-details summary::-webkit-details-marker {
+      display: none;
+    }
+    details.riso-details[open] summary {
+      border-bottom: var(--hairline-border);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Tables */
+    .riso-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    .riso-table th {
+      text-align: right;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--outline);
+      color: var(--on-surface);
+    }
+    .riso-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-border);
+      vertical-align: top;
+    }
+    .riso-table tr.row-highlight {
+      background: var(--primary-container);
+      font-weight: 700;
+    }
+
+    /* Ledger event buttons (Mission 1) */
+    .ledger-steps {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .ledger-step-btn {
+      width: 100%;
+      text-align: right;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .ledger-step-btn:hover {
+      background: var(--surface-container);
+    }
+    .ledger-step-btn[aria-current="step"] {
+      background: var(--primary-container);
+      box-shadow: var(--offset-sm);
+    }
+
+    .delta-pill {
+      font-family: var(--font-label);
+      font-weight: 700;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: var(--ink-border);
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums;
+    }
+    .delta-pos {
+      background: var(--positive-surface);
+      color: var(--positive);
+    }
+    .delta-neg {
+      background: var(--error-surface);
+      color: var(--error);
+    }
+
+    /* SVG visuals */
+    .svg-stage {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+    }
+
+    /* Pennant fold animation */
+    .pennant-half-fold {
+      transition: transform var(--dur-long) var(--ease-in-out), opacity var(--dur-short) var(--ease-out);
+      transform-box: fill-box;
+      transform-origin: left center;
+    }
+    .pennant-folded .pennant-half-fold {
+      transform: scaleX(-1);
+      opacity: 0.72;
+    }
+
+    /* Weekly coin breakdown (Summary) */
+    .week-blocks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .week-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .bar-split {
+      display: flex;
+      height: 16px;
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      background: var(--surface-container);
+    }
+    .bar-save {
+      background: var(--data-1);
+    }
+    .bar-spend {
+      background: var(--secondary);
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 2px solid var(--outline);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Responsive rules */
+    @media (max-width: 820px) {
+      .two-col-split,
+      .two-col-even,
+      .three-col-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .ink-block, .ink-block-alt {
+        padding: var(--space-md);
+      }
+      .btn, .jump-link {
+        width: 100%;
+        justify-content: center;
+      }
+      .field-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- ==================== HEADER & STORY OPENER ==================== -->
+    <header class="masthead" id="top">
+      <div class="masthead-top">
+        <div class="btn-row">
+          <span class="stamp">כיתה ז' · גיל 12</span>
+          <span class="stamp stamp-yellow" id="progress-badge">התקדמות: 0 / 6 משימות</span>
+        </div>
+
+        <div class="btn-row">
+          <div class="mode-switch" role="group" aria-label="בחירת מצב תצוגה">
+            <button type="button" class="mode-btn" id="btn-mode-student" aria-pressed="true" onclick="setDisplayMode('student')">מצב תלמיד</button>
+            <button type="button" class="mode-btn" id="btn-mode-teacher" aria-pressed="false" onclick="setDisplayMode('teacher')">מצב מורה (הצג פתרונות)</button>
+          </div>
+          <button type="button" class="btn btn-outline" onclick="exportStudentSummary()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            ייצוא תשובות
+          </button>
+          <button type="button" class="btn btn-outline" id="btn-reset-all" onclick="handleResetAll(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            איפוס
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <p class="kicker">משימה מתמטית משולבת ב־4 תחומים</p>
+        <h1 class="misregister display-title">מנהלים את דמי הכיס!</h1>
+      </div>
+
+      <!-- Framing Story + Key Figures -->
+      <div class="two-col-split">
+        <article class="ink-block">
+          <p class="kicker">סיפור מסגרת</p>
+          <h2 class="subhead" style="margin-bottom: var(--space-sm);">האתגר של דנה: אוזניות חדשות והפתעה ליום ההולדת</h2>
+          <p class="prose-limit" style="margin: 0 0 var(--space-md) 0;">
+            דנה בת ה־12 רוצה לקנות אוזניות אלחוטיות שעולות <span class="highlight-flood">200 ש"ח</span>, וגם לארגן הפתעה קטנה ליום ההולדת של חברה. כדי להצליח לעמוד ביעד בלי להיכנס לחוב, היא בודקת את ההכנסות וההוצאות שלה, מתכננת את החיסכון ומשווה את דמי הכיס שלה לשאר החברים בכיתה.
+          </p>
+          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.95rem;">
+            במשימה הזו כל שאלה מחוברת לסיפור אמיתי מחיי היומיום של תלמידת כיתה ז' — מחזקה שנוצרת מאתגר בבית ועד קיפול נייר ליצירת חוצה זווית.
+          </p>
+        </article>
+
+        <div class="kpi-grid">
+          <div class="kpi-tile">
+            <span class="kpi-label">יעד החיסכון</span>
+            <span class="kpi-value"><bdi dir="ltr">200</bdi> ש"ח</span>
+            <span class="kpi-note">מחיר האוזניות האלחוטיות</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">טווח התכנון</span>
+            <span class="kpi-value"><bdi dir="ltr">6</bdi> שבועות</span>
+            <span class="kpi-note">יעד הזמן של דנה</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">מבנה המשימה</span>
+            <span class="kpi-value"><bdi dir="ltr">4 + 2</bdi></span>
+            <span class="kpi-note">4 תחומים, סיכום ופתוחה</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jump Navigation -->
+      <nav class="jump-nav" aria-label="ניווט בין חלקי המשימה">
+        <a href="#mission-1" class="jump-link" id="nav-m1">1. תחום מספרי</a>
+        <a href="#mission-2" class="jump-link" id="nav-m2">2. תחום גאומטרי</a>
+        <a href="#mission-3" class="jump-link" id="nav-m3">3. תחום אלגברי</a>
+        <a href="#mission-4" class="jump-link" id="nav-m4">4. תחום אי־ודאות</a>
+        <a href="#mission-summary" class="jump-link" id="nav-summary">שאלת סיכום</a>
+        <a href="#mission-open" class="jump-link" id="nav-open">שאלה פתוחה</a>
+      </nav>
+
+      <!-- Teacher Curriculum Alignment Collapsible -->
+      <details class="riso-details" id="teacher-alignment-details">
+        <summary>
+          <span>מפת התאמה למורה: כיצד המשימה עומדת בכל דרישות התוכנית לכיתה ז'?</span>
+          <i data-lucide="chevron-down" aria-hidden="true"></i>
+        </summary>
+        <div style="overflow-x: auto;">
+          <table class="riso-table">
+            <thead>
+              <tr>
+                <th>דרישת המורה</th>
+                <th>הביטוי במשימה</th>
+                <th>למה זה הגיוני בגיל 12?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. תחום מספרי</strong><br>(מספרים מכוונים, 4 פעולות וחזקה)</td>
+                <td>משימה 1: מאזן השבוע של דנה (<bdi dir="ltr">-10 + 2^4 + 3·(-8) + 80:2</bdi>)</td>
+                <td>חוב הוא מספר שלילי, אתגר הכפלה יומי יוצר חזקה באופן טבעי, קניית מחברות היא כפל בשלילי, וחלוקת שכר עבודה היא חילוק.</td>
+              </tr>
+              <tr>
+                <td><strong>2. תחום גאומטרי</strong><br>(סימון זווית, חוצה זווית, סכום זוויות, שווה שוקיים ושווה צלעות)</td>
+                <td>משימה 2: שרשרת דגלונים ליום הולדת (<bdi dir="ltr">△ABC</bdi> ו־<bdi dir="ltr">△DEF</bdi>)</td>
+                <td>כשמכינים דגלון מנייר, באמת מקפלים אותו לשניים מהקודקוד כדי למצוא את קו האמצע להדבקת מדבקה — וזה בדיוק חוצה זווית.</td>
+              </tr>
+              <tr>
+                <td><strong>3. תחום אלגברי</strong><br>(ביטוי אלגברי במשתנה אחד — קו ישר)</td>
+                <td>משימה 3: תוכנית חיסכון שבועית (<bdi dir="ltr">50 + 25x</bdi>)</td>
+                <td>חיסכון שבועי קבוע מעל סכום התחלתי בקופה יוצר פולינום ממעלה ראשונה (קו ישר) ובדיקת יעד האוזניות (<bdi dir="ltr">x = 6</bdi>).</td>
+              </tr>
+              <tr>
+                <td><strong>4. תחום אי־ודאות</strong><br>(ממוצע בלבד)</td>
+                <td>משימה 4: סקר דמי כיס של 5 חברים (<bdi dir="ltr">20, 35, 25, 60, 10</bdi>)</td>
+                <td>תלמידה בודקת מה מקובל בכיתה לפני שיחה עם ההורים; נתון קיצוני אחד (<bdi dir="ltr">60</bdi> ש"ח) מציף דיון חשיבתי לקראת השאלה הפתוחה.</td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>שאלת סיכום + שאלה פתוחה</strong></td>
+                <td>חיבור משימות 3 ו־4 לדמי בזבוזים, ותכנון מחדש כשדמי הכיס יורדים ל־<bdi dir="ltr">20</bdi> ש"ח</td>
+                <td>מעודד הסקה בין־תחומית, הצעת פתרון אישי ונימוק מתמטי של השפעת השינוי על זמן ההגעה ליעד.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </header>
+
+    <!-- ==================== MISSION 1: NUMERICAL ==================== -->
+    <section class="mission-section reveal-section" id="mission-1" aria-labelledby="m1-heading">
+      <div class="section-header">
+        <div>
+          <p class="kicker">משימה 1 · תחום מספרי (מספרים מכוונים, חיבור, חיסור, כפל, חילוק וחזקה)</p>
+          <h2 class="misregister section-title" id="m1-heading">מאזן השבוע של דנה</h2>
+        </div>
+        <span class="stamp" id="m1-status-stamp">טרם הושלם</span>
+      </div>
+
+      <div class="two-col-split">
+        <!-- Story & Interactive Stepper -->
+        <div class="ink-block">
+          <p class="prose-limit" style="margin-top: 0;">
+            דנה התחילה את השבוע כשהיא חייבת לאחיה <bdi dir="ltr">$10$</bdi> ש"ח (כלומר, היתרה שלה היא <bdi dir="ltr">$-10$</bdi> ש"ח). במהלך השבוע היו לה ההכנסות וההוצאות הבאות — לחצו על כל אירוע כדי לעקוב אחרי השינוי במאזן:
+          </p>
+
+          <div class="ledger-steps" id="m1-ledger-steps">
+            <button type="button" class="ledger-step-btn" data-step="0" aria-current="step" onclick="selectLedgerStep(0)">
+              <span><strong>יתרת פתיחה:</strong> חוב של 10 ש"ח לאחיה</span>
+              <span class="delta-pill delta-neg">-10 ש"ח</span>
+            </button>
+            <button type="button" class="ledger-step-btn" data-step="1" onclick="selectLedgerStep(1)">
+              <span><strong>אתגר עזרה בבית (הכנסה):</strong> אבא מכפיל בכל יום במשך 4 ימים (ביום 1: 2 ש"ח, ביום הרביעי: <bdi dir="ltr">$2^4$</bdi> ש"ח). דנה עמדה באתגר!</span>
+              <span class="delta-pill delta-pos">+2⁴ ש"ח</span>
+            </button>
+            <button type="button" class="ledger-step-btn" data-step="2" onclick="selectLedgerStep(2)">
+              <span><strong>קניית ציוד לבית הספר (הוצאה):</strong> קנתה 3 מחברות במחיר 8 ש"ח למחברת (<bdi dir="ltr">$-8$</bdi> ש"ח למחברת)</span>
+              <span class="delta-pill delta-neg">3 × (-8) ש"ח</span>
+            </button>
+            <button type="button" class="ledger-step-btn" data-step="3" onclick="selectLedgerStep(3)">
+              <span><strong>בייביסיטר משותף (הכנסה):</strong> היא וחברה קיבלו יחד 80 ש"ח והתחלקו שווה בשווה בכסף</span>
+              <span class="delta-pill delta-pos">+80 : 2 ש"ח</span>
+            </button>
+          </div>
+
+          <div class="ink-panel-recessed" style="margin-top: var(--space-md);" id="m1-step-explain">
+            <p class="kicker" style="margin-bottom: var(--space-xs);">מעקב שלב <span id="m1-step-num">1</span> מתוך 4</p>
+            <p style="margin: 0;" id="m1-step-text">
+              בתחילת השבוע דנה מתחילה עם חוב של 10 ש"ח, ולכן נקודת הפתיחה שלה על ציר המספרים היא <bdi dir="ltr">-10</bdi>.
+            </p>
+          </div>
+        </div>
+
+        <!-- SVG Balance Number Line Visual -->
+        <div class="svg-stage">
+          <p class="kicker" style="margin: 0;">ציר המאזן של דנה (בש"ח)</p>
+          <svg viewBox="0 0 460 220" role="img" aria-label="ציר מספרים אינטראקטיבי המציג את השינוי במאזן של דנה">
+            <!-- Background zones -->
+            <rect x="30" y="34" width="180" height="110" rx="4" fill="var(--error-surface)" opacity="0.7" />
+            <rect x="210" y="34" width="220" height="110" rx="4" fill="var(--positive-surface)" opacity="0.7" />
+            <text x="120" y="54" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="700" font-family="var(--font-label)">מינוס (חוב)</text>
+            <text x="320" y="54" text-anchor="middle" fill="var(--positive)" font-size="12" font-weight="700" font-family="var(--font-label)">פלוס (יתרה זכות)</text>
+
+            <!-- Number line axis -->
+            <line x1="30" y1="110" x2="430" y2="110" stroke="var(--outline)" stroke-width="2.5" />
+            <!-- Zero line -->
+            <line x1="210" y1="34" x2="210" y2="148" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 3" />
+
+            <!-- Ticks: scale -30 to +40 -> map x(v) = 210 + v * 5 -->
+            <g font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface)" text-anchor="middle">
+              <line x1="60" y1="104" x2="60" y2="116" stroke="var(--outline)" stroke-width="2" />
+              <text x="60" y="134">-30</text>
+              <line x1="110" y1="104" x2="110" y2="116" stroke="var(--outline)" stroke-width="2" />
+              <text x="110" y="134">-20</text>
+              <line x1="160" y1="104" x2="160" y2="116" stroke="var(--outline)" stroke-width="2" />
+              <text x="160" y="134">-10</text>
+              <line x1="210" y1="102" x2="210" y2="118" stroke="var(--outline)" stroke-width="2.5" />
+              <text x="210" y="134">0</text>
+              <line x1="260" y1="104" x2="260" y2="116" stroke="var(--outline)" stroke-width="2" />
+              <text x="260" y="134">+10</text>
+              <line x1="310" y1="104" x2="310" y2="116" stroke="var(--outline)" stroke-width="2" />
+              <text x="310" y="134">+20</text>
+              <line x1="360" y1="104" x2="360" y2="116" stroke="var(--outline)" stroke-width="2" />
+              <text x="360" y="134">+30</text>
+              <line x1="410" y1="104" x2="410" y2="116" stroke="var(--outline)" stroke-width="2" />
+              <text x="410" y="134">+40</text>
+            </g>
+
+            <!-- Dynamic movement arc & marker -->
+            <path id="m1-jump-arc" d="M 160 110 Q 160 72 160 110" fill="none" stroke="var(--data-2)" stroke-width="3" stroke-linecap="round" />
+            <circle id="m1-prev-dot" cx="160" cy="110" r="5" fill="var(--data-context)" stroke="var(--outline)" stroke-width="1.5" />
+            <circle id="m1-curr-dot" cx="160" cy="110" r="9" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2.5" />
+            <rect id="m1-badge-bg" x="128" y="162" width="64" height="32" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+            <text id="m1-badge-val" x="160" y="183" text-anchor="middle" font-family="var(--font-label)" font-size="14" font-weight="700" fill="var(--on-surface)">-10 ש"ח</text>
+          </svg>
+          <p style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);">
+            טיפ: שימו לב להבדל בין פעולות חיבור/חיסור לבין סדר פעולות חשבון (קודם חזקה, כפל וחילוק — ורק אחר כך חיבור וחיסור).
+          </p>
+        </div>
+      </div>
+
+      <!-- Student Questions 1a & 1b -->
+      <div class="ink-block-alt">
+        <div class="two-col-even">
+          <div class="field-group">
+            <label class="field-label" for="m1-expr-input">
+              א. כתבו תרגיל אחד מסודר עם מספרים מכוונים שמתאר את כל השינויים בכסף של דנה:
+            </label>
+            <input type="text" id="m1-expr-input" class="text-input math-input" placeholder="-10 + 2^4 + 3*(-8) + 80:2" oninput="onStudentInputChange()" />
+            <div class="btn-row" aria-label="כפתורי עזר לכתיבת תרגיל">
+              <button type="button" class="btn-chip" onclick="insertToken('m1-expr-input', '+')">+</button>
+              <button type="button" class="btn-chip" onclick="insertToken('m1-expr-input', '-')">-</button>
+              <button type="button" class="btn-chip" onclick="insertToken('m1-expr-input', '*')">×</button>
+              <button type="button" class="btn-chip" onclick="insertToken('m1-expr-input', ':')">:</button>
+              <button type="button" class="btn-chip" onclick="insertToken('m1-expr-input', '^')">^</button>
+              <button type="button" class="btn-chip" onclick="insertToken('m1-expr-input', '(')">(</button>
+              <button type="button" class="btn-chip" onclick="insertToken('m1-expr-input', ')')">)</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="m1-balance-input">
+              ב. חשבו מהי היתרה של דנה בסוף השבוע (בש"ח):
+            </label>
+            <div class="field-row">
+              <input type="number" id="m1-balance-input" class="text-input math-input" style="max-width: 180px;" placeholder="0" oninput="onStudentInputChange()" />
+              <button type="button" class="btn btn-primary" onclick="checkMission1()">בדיקת משימה 1</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="feedback-box" id="m1-feedback" style="margin-top: var(--space-md);" role="status" aria-live="polite"></div>
+
+        <details class="riso-details" style="margin-top: var(--space-md);">
+          <summary>
+            <span>למה השאלה הזו הגיונית? (הרציונל המתמטי)</span>
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </summary>
+          <p style="margin: 0;">
+            אתגר שמכפיל את עצמו בכל יום יוצר חזקה בצורה טבעית (<bdi dir="ltr">$2^4$</bdi>), חוב לאח הוא מספר שלילי (<bdi dir="ltr">$-10$</bdi>), קניית כמה מחברות במחיר זהה היא כפל במספר שלילי (<bdi dir="ltr">$3 \cdot (-8)$</bdi>), וחלוקת שכר עבודה משותף בין שתי חברות היא חילוק (<bdi dir="ltr">$80 : 2$</bdi>).
+          </p>
+        </details>
+
+        <div class="teacher-panel" style="margin-top: var(--space-md);">
+          <span class="teacher-tag">פתרון מלא למורה — משימה 1</span>
+          <p style="margin: 0;">
+            <strong>א. תרגיל מלא:</strong> <bdi dir="ltr">$-10 + 2^4 + 3 \cdot (-8) + 80 : 2$</bdi> (ניתן גם לכתוב <bdi dir="ltr">$-10 + 2^4 - 3 \cdot 8 + 80 : 2$</bdi>).
+          </p>
+          <p style="margin: 0;">
+            <strong>ב. חישוב לפי סדר פעולות:</strong> <bdi dir="ltr">$-10 + 16 + (-24) + 40 = 6 - 24 + 40 = -18 + 40 = 22$</bdi> ש"ח. בסוף השבוע לדנה יש יתרת זכות של <bdi dir="ltr">22</bdi> ש"ח.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MISSION 2: GEOMETRY ==================== -->
+    <section class="mission-section reveal-section" id="mission-2" aria-labelledby="m2-heading">
+      <div class="section-header">
+        <div>
+          <p class="kicker">משימה 2 · תחום גאומטרי (סימון זווית, חוצה זווית, סכום זוויות במשולש, שווה שוקיים ושווה צלעות)</p>
+          <h2 class="misregister section-title" id="m2-heading">מכינים שרשרת דגלונים ליום ההולדת</h2>
+        </div>
+        <span class="stamp" id="m2-status-stamp">טרם הושלם</span>
+      </div>
+
+      <div class="two-col-split">
+        <div class="ink-block">
+          <p class="prose-limit" style="margin-top: 0;">
+            במקום לקנות קישוט יקר, דנה חוסכת כסף ומכינה בעצמה שרשרת דגלונים משולשים מנייר צבעוני למסיבה של חברתה. היא מתלבטת בין שני עיצובים לדגלונים:
+          </p>
+          <ul style="padding-inline-start: var(--space-lg); margin: 0 0 var(--space-md) 0; display: grid; gap: var(--space-sm);">
+            <li>
+              <strong>דגלון א':</strong> בצורת <strong>משולש שווה צלעות</strong> <bdi dir="ltr">$\triangle ABC$</bdi>, כדי שהדגלון ייראה סימטרי מכל כיוון.
+            </li>
+            <li>
+              <strong>דגלון ב':</strong> בצורת <strong>משולש שווה שוקיים</strong> <bdi dir="ltr">$\triangle DEF$</bdi> (<bdi dir="ltr">$DE = DF$</bdi>), שבו הזווית בקצה התחתון היא <bdi dir="ltr">$\measuredangle EDF = 40^\circ$</bdi>. כדי למצוא את קו האמצע של הדגלון ולהדביק עליו מדבקה בדיוק במרכז, דנה מקפלת את הדגלון לשניים לאורך <strong>חוצה הזווית</strong> של <bdi dir="ltr">$\measuredangle EDF$</bdi>.
+            </li>
+          </ul>
+
+          <div class="ink-panel-recessed">
+            <p class="kicker" style="margin-bottom: var(--space-xs);">מעבדת קיפול הנייר (דגלון ב')</p>
+            <div class="btn-row" style="margin-bottom: var(--space-sm);">
+              <button type="button" class="btn btn-secondary" id="btn-toggle-fold" onclick="togglePennantFold()">
+                <i data-lucide="scissors" aria-hidden="true"></i>
+                קפל את דגלון ב' לאורך חוצה הזווית
+              </button>
+              <button type="button" class="btn btn-outline" onclick="resetPennantAngle()">אפס ל־40° (נתוני השאלה)</button>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="m2-angle-slider">
+                חקירה חופשית — שנו את זווית הראש התחתונה <bdi dir="ltr">$\measuredangle EDF$</bdi>: <strong id="m2-slider-readout" dir="ltr">40°</strong>
+              </label>
+              <input type="range" id="m2-angle-slider" min="20" max="120" step="2" value="40" oninput="updatePennantAngle(this.value)" />
+            </div>
+          </div>
+        </div>
+
+        <!-- SVG Pennants Diagram -->
+        <div class="svg-stage" id="m2-svg-stage">
+          <p class="kicker" style="margin: 0;">שרשרת הדגלונים של דנה</p>
+          <svg viewBox="0 0 480 280" role="img" aria-label="איור גאומטרי של דגלון א משולש שווה צלעות ודגלון ב משולש שווה שוקיים עם חוצה זווית">
+            <!-- Hanging string -->
+            <path d="M 18 38 Q 240 52 462 38" fill="none" stroke="var(--outline)" stroke-width="2.5" />
+
+            <!-- PENNANT A: Equilateral Triangle ABC -->
+            <g>
+              <polygon points="48,43 184,48 116,166" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2.5" stroke-linejoin="round" />
+              <!-- Equal side tick marks -->
+              <line x1="114" y1="39" x2="118" y2="51" stroke="var(--primary)" stroke-width="2.5" />
+              <line x1="76" y1="103" x2="88" y2="108" stroke="var(--primary)" stroke-width="2.5" />
+              <line x1="145" y1="108" x2="157" y2="103" stroke="var(--primary)" stroke-width="2.5" />
+              <!-- Angle arcs -->
+              <path d="M 68,44 A 20,20 0 0,1 58,61" fill="none" stroke="var(--data-2)" stroke-width="2" />
+              <path d="M 174,65 A 20,20 0 0,1 164,47" fill="none" stroke="var(--data-2)" stroke-width="2" />
+              <path d="M 106,149 A 20,20 0 0,1 126,149" fill="none" stroke="var(--data-2)" stroke-width="2" />
+              <!-- Labels -->
+              <text x="42" y="34" font-family="var(--font-label)" font-weight="700" font-size="14" fill="var(--on-surface)">A</text>
+              <text x="184" y="36" font-family="var(--font-label)" font-weight="700" font-size="14" fill="var(--on-surface)">C</text>
+              <text x="116" y="186" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="14" fill="var(--on-surface)">B</text>
+              <text x="116" y="92" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="12" fill="var(--primary)">דגלון א'</text>
+              <text x="116" y="109" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface-variant)">שווה צלעות</text>
+            </g>
+
+            <!-- PENNANT B: Isosceles Triangle DEF (base EF at top, vertex D at bottom) -->
+            <g id="pennant-b-group">
+              <!-- Left half (static) -->
+              <polygon id="pennant-b-left" points="260,48 345,45 345,235" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" stroke-linejoin="round" />
+              <!-- Right half (folds over along bisector) -->
+              <polygon id="pennant-b-right" class="pennant-half-fold" points="345,45 430,48 345,235" fill="var(--primary-container)" fill-opacity="0.72" stroke="var(--outline)" stroke-width="2.5" stroke-linejoin="round" />
+
+              <!-- Bisector line (crease) -->
+              <line x1="345" y1="45" x2="345" y2="235" stroke="var(--tertiary)" stroke-width="2.5" stroke-dasharray="6 4" />
+
+              <!-- Equal leg double tick marks on DE & DF -->
+              <line id="tick-de-1" x1="294" y1="138" x2="306" y2="132" stroke="var(--primary)" stroke-width="2.5" />
+              <line id="tick-de-2" x1="297" y1="145" x2="309" y2="139" stroke="var(--primary)" stroke-width="2.5" />
+              <line id="tick-df-1" x1="384" y1="132" x2="396" y2="138" stroke="var(--primary)" stroke-width="2.5" />
+              <line id="tick-df-2" x1="381" y1="139" x2="393" y2="145" stroke="var(--primary)" stroke-width="2.5" />
+
+              <!-- Center sticker hint on crease -->
+              <circle cx="345" cy="115" r="10" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2" />
+
+              <!-- Vertex labels -->
+              <text id="lbl-e" x="250" y="36" font-family="var(--font-label)" font-weight="700" font-size="14" fill="var(--on-surface)">E</text>
+              <text id="lbl-f" x="432" y="36" font-family="var(--font-label)" font-weight="700" font-size="14" fill="var(--on-surface)">F</text>
+              <text x="345" y="256" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="14" fill="var(--on-surface)">D</text>
+
+              <!-- Angle readout on vertex D -->
+              <text id="svg-d-angle" x="345" y="198" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="13" fill="var(--tertiary)">40°</text>
+              <text x="345" y="272" text-anchor="middle" font-family="var(--font-label)" font-weight="700" font-size="11" fill="var(--on-surface-variant)">דגלון ב' (DE = DF) · קו אדום = חוצה זווית</text>
+            </g>
+          </svg>
+          <p style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);" id="m2-lab-caption">
+            במצב קיפול רואים שהמשולש מתחלק לשני משולשים חופפים, וזווית הקצה <bdi dir="ltr">D</bdi> נחצית לשתי זוויות שוות.
+          </p>
+        </div>
+      </div>
+
+      <!-- Student Questions 2a, 2b, 2c -->
+      <div class="ink-block-alt">
+        <div class="three-col-grid">
+          <div class="field-group">
+            <label class="field-label" for="m2-a-input">
+              א. מהו הגודל של כל זווית בדגלון א' (למשל <bdi dir="ltr">$\measuredangle ABC$</bdi>)? (במעלות)
+            </label>
+            <input type="number" id="m2-a-input" class="text-input math-input" placeholder="°" oninput="onStudentInputChange()" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="m2-b-input">
+              ב. מהו הגודל של כל אחת מזוויות הבסיס (<bdi dir="ltr">$\measuredangle E$</bdi> ו־<bdi dir="ltr">$\measuredangle F$</bdi>) בדגלון ב'? (במעלות)
+            </label>
+            <input type="number" id="m2-b-input" class="text-input math-input" placeholder="°" oninput="onStudentInputChange()" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="m2-c-input">
+              ג. מהו הגודל של כל אחת משתי הזוויות שנוצרות בקיפול בקודקוד <bdi dir="ltr">$D$</bdi>? (במעלות)
+            </label>
+            <input type="number" id="m2-c-input" class="text-input math-input" placeholder="°" oninput="onStudentInputChange()" />
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top: var(--space-md);">
+          <button type="button" class="btn btn-primary" onclick="checkMission2()">בדיקת משימה 2</button>
+        </div>
+
+        <div class="feedback-box" id="m2-feedback" style="margin-top: var(--space-md);" role="status" aria-live="polite"></div>
+
+        <details class="riso-details" style="margin-top: var(--space-md);">
+          <summary>
+            <span>למה השאלה הזו הגיונית? (הרציונל הגאומטרי)</span>
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </summary>
+          <p style="margin: 0;">
+            כשמכינים דגלון מנייר צבעוני, באמת מקפלים אותו לשניים מהקודקוד כדי למצוא את קו האמצע ולהדביק מדבקה בדיוק במרכז — והקיפול הזה הוא בדיוק <strong>חוצה הזווית</strong>.
+          </p>
+        </details>
+
+        <div class="teacher-panel" style="margin-top: var(--space-md);">
+          <span class="teacher-tag">פתרון מלא למורה — משימה 2</span>
+          <p style="margin: 0;"><strong>א. דגלון א' (שווה צלעות):</strong> כל הזוויות שוות, ולכן <bdi dir="ltr">$180^\circ : 3 = 60^\circ$</bdi>.</p>
+          <p style="margin: 0;"><strong>ב. דגלון ב' (שווה שוקיים):</strong> זוויות הבסיס מול השוקיים השוות הן שוות (<bdi dir="ltr">$\measuredangle E = \measuredangle F$</bdi>). סכום הזוויות במשולש הוא <bdi dir="ltr">$180^\circ$</bdi>, לכן <bdi dir="ltr">$(180^\circ - 40^\circ) : 2 = 140^\circ : 2 = 70^\circ$</bdi>.</p>
+          <p style="margin: 0;"><strong>ג. חוצה הזווית בקודקוד D:</strong> חוצה זווית מחלק את הזווית לשתי זוויות שוות, ולכן <bdi dir="ltr">$40^\circ : 2 = 20^\circ$</bdi>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MISSION 3: ALGEBRAIC ==================== -->
+    <section class="mission-section reveal-section" id="mission-3" aria-labelledby="m3-heading">
+      <div class="section-header">
+        <div>
+          <p class="kicker">משימה 3 · תחום אלגברי (ביטוי אלגברי עם משתנה אחד — פולינום מסוג קו ישר)</p>
+          <h2 class="misregister section-title" id="m3-heading">כמה זמן ייקח לקנות את האוזניות?</h2>
+        </div>
+        <span class="stamp" id="m3-status-stamp">טרם הושלם</span>
+      </div>
+
+      <div class="two-col-split">
+        <div class="ink-block">
+          <p class="prose-limit" style="margin-top: 0;">
+            לדנה יש כבר <bdi dir="ltr">$50$</bdi> ש"ח בקופה, והיא מתכננת להוסיף לחיסכון <bdi dir="ltr">$25$</bdi> ש"ח בכל שבוע (<bdi dir="ltr">$x$</bdi> מייצג את מספר השבועות).
+          </p>
+
+          <div class="ink-panel-recessed">
+            <div class="field-group" style="margin-bottom: var(--space-sm);">
+              <label class="field-label" for="m3-week-slider">
+                סימולטור חיסכון שבועי — בחרו מספר שבועות (<bdi dir="ltr">x</bdi>): <strong id="m3-week-readout" dir="ltr">4 שבועות</strong>
+              </label>
+              <input type="range" id="m3-week-slider" min="0" max="10" step="1" value="4" oninput="updateSavingsExplorer(this.value)" />
+            </div>
+
+            <div class="btn-row" style="margin-bottom: var(--space-sm);">
+              <button type="button" class="btn btn-secondary" onclick="updateSavingsExplorer(6)">בדקו את שבוע 6 (הצב x = 6)</button>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm);">
+              <div style="background: var(--surface-container-low); border: var(--ink-border); border-radius: var(--rounded); padding: var(--space-sm);">
+                <span class="kpi-label">סכום בשבוע <span id="m3-week-num">4</span></span>
+                <div style="font-family: var(--font-headline); font-weight: 900; font-size: 1.5rem;" id="m3-week-total"><bdi dir="ltr">150</bdi> ש"ח</div>
+              </div>
+              <div style="background: var(--surface-container-low); border: var(--ink-border); border-radius: var(--rounded); padding: var(--space-sm);">
+                <span class="kpi-label">חסר ליעד (200 ש"ח)</span>
+                <div style="font-family: var(--font-headline); font-weight: 900; font-size: 1.5rem; color: var(--tertiary);" id="m3-week-gap"><bdi dir="ltr">50</bdi> ש"ח</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ink-block">
+          <h3 class="subhead" style="margin-bottom: var(--space-sm);">הצטברות החיסכון בקופה לעומת יעד 200 ש"ח</h3>
+          <div class="chart-box">
+            <canvas id="m3-savings-chart" aria-label="גרף ליניארי של הצטברות החיסכון השבועי של דנה"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student Questions 3a & 3b -->
+      <div class="ink-block-alt">
+        <div class="two-col-even">
+          <div class="field-group">
+            <label class="field-label" for="m3-expr-input">
+              א. כתבו ביטוי אלגברי המתאר כמה כסף יהיה לדנה בחיסכון לאחר <bdi dir="ltr">$x$</bdi> שבועות:
+            </label>
+            <input type="text" id="m3-expr-input" class="text-input math-input" placeholder="לדוגמה: 50 + 25x" oninput="onStudentInputChange()" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="m3-val-input">
+              ב. הציבו <bdi dir="ltr">$x = 6$</bdi>: כמה כסף יהיה לה לאחר 6 שבועות (בש"ח)?
+            </label>
+            <div class="field-row">
+              <input type="number" id="m3-val-input" class="text-input math-input" style="max-width: 150px;" placeholder="0" oninput="onStudentInputChange()" />
+              <div style="flex: 1; min-width: 180px;">
+                <label class="field-label" for="m3-enough-select" style="font-size: 0.875rem;">האם יספיק לאוזניות (200 ש"ח)?</label>
+                <select id="m3-enough-select" class="select-input" style="width: 100%;" onchange="onStudentInputChange()">
+                  <option value="">בחרו תשובה…</option>
+                  <option value="yes">כן, יספיק בדיוק (200 ש"ח)</option>
+                  <option value="no">לא, עדיין חסר כסף</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top: var(--space-md);">
+          <button type="button" class="btn btn-primary" onclick="checkMission3()">בדיקת משימה 3</button>
+        </div>
+
+        <div class="feedback-box" id="m3-feedback" style="margin-top: var(--space-md);" role="status" aria-live="polite"></div>
+
+        <div class="teacher-panel" style="margin-top: var(--space-md);">
+          <span class="teacher-tag">פתרון מלא למורה — משימה 3</span>
+          <p style="margin: 0;"><strong>א. ביטוי אלגברי:</strong> <bdi dir="ltr">$50 + 25x$</bdi> (או <bdi dir="ltr">$25x + 50$</bdi>).</p>
+          <p style="margin: 0;"><strong>ב. הצבת <bdi dir="ltr">$x = 6$</bdi>:</strong> <bdi dir="ltr">$50 + 25 \cdot 6 = 50 + 150 = 200$</bdi> ש"ח. כן, לאחר 6 שבועות יהיה לדנה בדיוק הסכום לקניית האוזניות!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MISSION 4: UNCERTAINTY (MEAN) ==================== -->
+    <section class="mission-section reveal-section" id="mission-4" aria-labelledby="m4-heading">
+      <div class="section-header">
+        <div>
+          <p class="kicker">משימה 4 · תחום אי־ודאות (ממוצע)</p>
+          <h2 class="misregister section-title" id="m4-heading">כמה דמי כיס מקבלים בכיתה?</h2>
+        </div>
+        <span class="stamp" id="m4-status-stamp">טרם הושלם</span>
+      </div>
+
+      <div class="two-col-split">
+        <div class="ink-block">
+          <p class="prose-limit" style="margin-top: 0;">
+            לפני שדנה מבקשת מההורים להעלות לה את דמי הכיס, היא בודקת כמה דמי כיס שבועיים מקבלים <bdi dir="ltr">$5$</bdi> חברים מהכיתה:
+          </p>
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <span class="stamp stamp-yellow"><bdi dir="ltr">20</bdi> ש"ח</span>
+            <span class="stamp stamp-yellow"><bdi dir="ltr">35</bdi> ש"ח</span>
+            <span class="stamp stamp-yellow"><bdi dir="ltr">25</bdi> ש"ח</span>
+            <span class="stamp" style="background: var(--tertiary);"><bdi dir="ltr">60</bdi> ש"ח (חריג)</span>
+            <span class="stamp stamp-yellow"><bdi dir="ltr">10</bdi> ש"ח</span>
+          </div>
+
+          <div class="field-group" style="margin-bottom: var(--space-md);">
+            <label class="field-label" for="m4-sum-input">
+              שלב ביניים (אופציונלי): מהו סכום דמי הכיס של כל 5 החברים יחד? (בש"ח)
+            </label>
+            <input type="number" id="m4-sum-input" class="text-input math-input" style="max-width: 180px;" placeholder="סה''כ בש''ח" oninput="onStudentInputChange()" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="m4-mean-input">
+              שאלה: מהו הממוצע של דמי הכיס השבועיים בקבוצה הזו? (בש"ח)
+            </label>
+            <div class="field-row">
+              <input type="number" id="m4-mean-input" class="text-input math-input" style="max-width: 180px;" placeholder="ממוצע בש''ח" oninput="onStudentInputChange()" />
+              <button type="button" class="btn btn-primary" onclick="checkMission4()">בדיקת משימה 4</button>
+            </div>
+          </div>
+
+          <div class="feedback-box" id="m4-feedback" style="margin-top: var(--space-md);" role="status" aria-live="polite"></div>
+
+          <div class="teacher-panel" style="margin-top: var(--space-md);">
+            <span class="teacher-tag">פתרון מלא למורה — משימה 4</span>
+            <p style="margin: 0;">
+              <strong>סכום:</strong> <bdi dir="ltr">$20 + 35 + 25 + 60 + 10 = 150$</bdi> ש"ח.
+              <br><strong>ממוצע:</strong> <bdi dir="ltr">$150 : 5 = 30$</bdi> ש"ח לשבוע.
+              <br>שימו לב ש־3 מתוך 5 חברים מקבלים <em>פחות</em> מהממוצע בגלל הנתון הקיצוני <bdi dir="ltr">60</bdi> ש"ח — נקודה זו מכינה את הקרקע לשאלה הפתוחה.
+            </p>
+          </div>
+        </div>
+
+        <div class="ink-block">
+          <h3 class="subhead" style="margin-bottom: var(--space-sm);">דמי הכיס השבועיים של 5 החברים</h3>
+          <div class="chart-box">
+            <canvas id="m4-friends-chart" aria-label="תרשים עמודות של דמי הכיס של חמשת החברים"></canvas>
+          </div>
+          <p style="margin: var(--space-sm) 0 0 0; font-size: 0.9rem; color: var(--on-surface-variant);" id="m4-chart-note">
+            לאחר חישוב נכון של הממוצע (או במצב מורה) יופיע קו הממוצע על הגרף.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SUMMARY QUESTION ==================== -->
+    <section class="mission-section reveal-section" id="mission-summary" aria-labelledby="summary-heading">
+      <div class="section-header">
+        <div>
+          <p class="kicker">שאלת סיכום · חיבור בין משימה 3 למשימה 4</p>
+          <h2 class="misregister section-title" id="summary-heading">כמה נשאר לבזבוזים?</h2>
+        </div>
+        <span class="stamp" id="summary-status-stamp">טרם הושלם</span>
+      </div>
+
+      <div class="ink-block">
+        <p class="prose-limit" style="margin-top: 0;">
+          נניח שההורים של דנה מסכימים לתת לה דמי כיס בגובה <strong>הממוצע</strong> שחישבתם במשימה 4, והיא ממשיכה להכניס מתוכם <bdi dir="ltr">$25$</bdi> ש"ח בכל שבוע לחיסכון (משימה 3).
+        </p>
+        <p style="font-weight: 700; margin-bottom: var(--space-md);">
+          כמה כסף נשאר לה לבזבוזים בכל שבוע, וכמה כסף יהיה לה לבזבוזים במשך כל 6 השבועות עד שתקנה את האוזניות?
+        </p>
+
+        <div class="two-col-even" style="margin-bottom: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="sum-weekly-input">כסף פנוי לבזבוזים בכל שבוע (ש"ח):</label>
+            <input type="number" id="sum-weekly-input" class="text-input math-input" style="max-width: 200px;" placeholder="ש''ח לשבוע" oninput="onStudentInputChange()" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sum-total-input">סה"כ כסף לבזבוזים במשך 6 שבועות (ש"ח):</label>
+            <div class="field-row">
+              <input type="number" id="sum-total-input" class="text-input math-input" style="max-width: 200px;" placeholder="סה''כ ל־6 שבועות" oninput="onStudentInputChange()" />
+              <button type="button" class="btn btn-primary" onclick="checkSummary()">בדיקת שאלת הסיכום</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="feedback-box" id="summary-feedback" style="margin-bottom: var(--space-md);" role="status" aria-live="polite"></div>
+
+        <!-- Visual 6-week split revealed on solve or teacher mode -->
+        <div id="summary-visual-wrap" style="display: none;">
+          <p class="kicker">חלוקת דמי הכיס בכל אחד מ־6 השבועות (30 ש"ח לשבוע = 25 חיסכון + 5 בזבוזים)</p>
+          <div class="week-blocks" id="summary-week-blocks"></div>
+        </div>
+
+        <div class="teacher-panel" style="margin-top: var(--space-md);">
+          <span class="teacher-tag">פתרון מלא למורה — שאלת סיכום</span>
+          <p style="margin: 0;">
+            דמי הכיס השבועיים (הממוצע ממשימה 4): <bdi dir="ltr">30</bdi> ש"ח.
+            <br>נשאר לבזבוזים בכל שבוע: <bdi dir="ltr">$30 - 25 = 5$</bdi> ש"ח.
+            <br>במשך 6 שבועות: <bdi dir="ltr">$5 \cdot 6 = 30$</bdi> ש"ח לבזבוזים (ובמקביל האוזניות נרכשות בתום השבוע השישי!).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OPEN QUESTION ==================== -->
+    <section class="mission-section reveal-section" id="mission-open" aria-labelledby="open-heading">
+      <div class="section-header">
+        <div>
+          <p class="kicker">שאלה פתוחה · קבלת החלטות והנמקה מתמטית</p>
+          <h2 class="misregister section-title" id="open-heading">מה עושים כשדמי הכיס הם 20 ש"ח בלבד?</h2>
+        </div>
+        <span class="stamp" id="open-status-stamp">טרם נשמר</span>
+      </div>
+
+      <div class="two-col-split">
+        <!-- Interactive Re-planning Simulator -->
+        <div class="ink-block">
+          <p class="prose-limit" style="margin-top: 0;">
+            במשימה 4 ראיתם שחבר אחד מקבל <bdi dir="ltr">$60$</bdi> ש"ח, מה שמעלה את הממוצע — למרות שרוב החברים מקבלים פחות מהממוצע. נניח שההורים של דנה אומרים לה שהממוצע לא משקף את המצב, ומסכימים לתת לה רק <bdi dir="ltr">$20$</bdi> ש"ח בשבוע.
+          </p>
+          <p style="font-weight: 700;">
+            הציעו שינוי או פתרון אחד שדנה יכולה לעשות, והסבירו איך השינוי הזה ישפיע על התוצאות ועל הזמן שייקח לה לקנות את האוזניות.
+          </p>
+
+          <div class="ink-panel-recessed" style="display: grid; gap: var(--space-md);">
+            <p class="kicker" style="margin: 0;">סימולטור לבדיקת רעיונות (תכנון מחדש)</p>
+
+            <div class="field-group">
+              <label class="field-label" for="open-save-slider">
+                סכום חיסכון שבועי חדש מתוך ה־20 ש"ח: <strong id="open-save-readout" dir="ltr">20 ש"ח/שבוע</strong>
+              </label>
+              <input type="range" id="open-save-slider" min="5" max="20" step="5" value="20" oninput="updateOpenSimulator()" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" style="display: flex; align-items: center; gap: var(--space-sm); cursor: pointer;">
+                <input type="checkbox" id="open-use-m1" style="width: 20px; height: 20px;" onchange="updateOpenSimulator()" />
+                <span>להוסיף לקופה את היתרה שנשארה ממשימה 1 (<bdi dir="ltr">+22</bdi> ש"ח)?</span>
+              </label>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="open-extra-input">תוספת חד־פעמית מעבודה/מתנה (ש"ח):</label>
+              <input type="number" id="open-extra-input" class="text-input math-input" style="max-width: 180px;" min="0" max="150" step="5" value="0" oninput="updateOpenSimulator()" />
+            </div>
+
+            <div style="background: var(--surface-container-low); border: var(--ink-border); border-radius: var(--rounded); padding: var(--space-md); display: grid; gap: var(--space-xs);">
+              <span class="kpi-label">הביטוי האלגברי החדש שלך:</span>
+              <div style="font-family: var(--font-label); font-weight: 700; font-size: 1.125rem; color: var(--primary);" id="open-new-expr" dir="ltr">50 + 20x</div>
+              <div style="font-weight: 700;" id="open-time-result">
+                הזמן להגיע ל־200 ש"ח: <span style="color: var(--tertiary);">7.5 שבועות (תוכל לקנות בשבוע ה־8)</span>
+              </div>
+              <div style="font-size: 0.9rem; color: var(--on-surface-variant);" id="open-spend-result">
+                כסף לבזבוזים בכל שבוע: 0 ש"ח.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Written Justification -->
+        <div class="ink-block-alt" style="display: grid; gap: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="open-strategy-select">בחרו את כיוון הפתרון המרכזי שלכם:</label>
+            <select id="open-strategy-select" class="select-input" onchange="onStudentInputChange()">
+              <option value="">בחרו פתרון…</option>
+              <option value="save_20">חיסכון של כל ה־20 ש"ח בשבוע (0 ש"ח לבזבוזים)</option>
+              <option value="use_m1">צירוף היתרה ממשימה 1 (+22 ש"ח) לקופה</option>
+              <option value="save_15">הורדת החיסכון ל־15 ש"ח בשבוע והשארת 5 ש"ח לבזבוזים</option>
+              <option value="extra_work">בייביסיטר או עזרה נוספת בבית להגדלת ההכנסה</option>
+              <option value="other">רעיון יצירתי אחר</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="open-text-input">
+              ההסבר שלכם (כתבו במילים שלכם כיצד השינוי משפיע על החיסכון ועל זמן ההמתנה לאוזניות):
+            </label>
+            <textarea id="open-text-input" class="textarea-input" placeholder="לדוגמה: אם דנה תוסיף את 22 השקלים שנשארו לה ממשימה 1 ותחסוך 20 ש&quot;ח בשבוע, הסכום ההתחלתי יעלה ל־72 ש&quot;ח והיא תגיע ל־200 ש&quot;ח תוך 7 שבועות במקום 8…" oninput="onStudentInputChange()"></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="saveOpenAnswer()">שמירת התשובה הפתוחה</button>
+          </div>
+
+          <div class="feedback-box" id="open-feedback" role="status" aria-live="polite"></div>
+
+          <div class="teacher-panel">
+            <span class="teacher-tag">דוגמאות לפתרונות איכותיים — למורה</span>
+            <ul style="margin: 0; padding-inline-start: var(--space-lg); display: grid; gap: var(--space-xs);">
+              <li><strong>התאמת החיסכון ל־20 ש"ח/שבוע:</strong> הביטוי הופך ל־<bdi dir="ltr">$50 + 20x$</bdi>. לאחר 6 שבועות יהיו <bdi dir="ltr">170</bdi> ש"ח, ולכן יידרשו <bdi dir="ltr">7.5</bdi> שבועות (בשבוע ה־8 תוכל לקנות), אך לא יישאר כסף לבזבוזים.</li>
+              <li><strong>שימוש ביתרה ממשימה 1 (+22 ש"ח):</strong> הקופה מתחילה מ־<bdi dir="ltr">72</bdi> ש"ח (<bdi dir="ltr">$72 + 20x$</bdi>). לאחר 6 שבועות יהיו <bdi dir="ltr">192</bdi> ש"ח, ותידרש עוד הפקדה אחת בשבוע ה־7 (<bdi dir="ltr">6.4</bdi> שבועות).</li>
+              <li><strong>השארת 5 ש"ח לבזבוזים (חיסכון 15 ש"ח/שבוע):</strong> הביטוי <bdi dir="ltr">$50 + 15x$</bdi>, והקנייה תידחה ל־<bdi dir="ltr">10</bdi> שבועות — אך דנה שומרת על תקציב בזבוזים שבועי.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>מנהלים את דמי הכיס! · משימה מתמטית לכיתה ז' בארבעה תחומים (תוכן מעודכן מתוך מקור "משימת דמי כיס")</span>
+      <a href="#top" class="jump-link" style="min-height: 40px;">חזרה לראש הדף</a>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    /* =========================================================================
+       STATE & CONSTANTS
+       ========================================================================= */
+    const APP_STATE = {
+      mode: 'student',
+      m1Step: 0,
+      m2Folded: false,
+      m2Angle: 40,
+      m3Week: 4,
+      openSim: {
+        saveWeekly: 20,
+        useM1: false,
+        extra: 0
+      },
+      answers: {
+        m1Expr: '',
+        m1Balance: '',
+        m2a: '',
+        m2b: '',
+        m2c: '',
+        m3Expr: '',
+        m3Val: '',
+        m3Enough: '',
+        m4Sum: '',
+        m4Mean: '',
+        sumWeekly: '',
+        sumTotal: '',
+        openStrategy: '',
+        openText: ''
+      },
+      completed: {
+        m1: false,
+        m2: false,
+        m3: false,
+        m4: false,
+        summary: false,
+        open: false
+      }
+    };
+
+    const LEDGER_STEPS = [
+      {
+        title: `יתרת פתיחה: חוב של 10 ש"ח`,
+        curr: -10,
+        prev: -10,
+        text: `בתחילת השבוע דנה חייבת לאחיה 10 ש"ח, ולכן היתרה ההתחלתית שלה על הציר היא -10 ש"ח.`
+      },
+      {
+        title: `אתגר עזרה בבית: +2^4 = +16 ש"ח`,
+        curr: 6,
+        prev: -10,
+        text: `יום 1: 2 ש"ח ← יום 2: 4 ש"ח ← יום 3: 8 ש"ח ← יום 4: 2⁴ = 16 ש"ח. מוסיפים 16 ל־(-10) ומגיעים ל־+6 ש"ח!`
+      },
+      {
+        title: `ציוד לבית הספר: 3 × (-8) = -24 ש"ח`,
+        curr: -18,
+        prev: 6,
+        text: `דנה קונה 3 מחברות במחיר 8 ש"ח כל אחת (הוצאה של 24 ש"ח). מ־(+6) יורדים ב־24 ומגיעים ל־-18 ש"ח.`
+      },
+      {
+        title: `בייביסיטר משותף: +80 : 2 = +40 ש"ח`,
+        curr: 22,
+        prev: -18,
+        text: `דנה וחברתה מתחלקות שווה בשווה ב־80 ש"ח, כלומר +40 ש"ח לדנה. מ־(-18) עולים ב־40 ומגיעים ל־+22 ש"ח!`
+      }
+    ];
+
+    let savingsChart = null;
+    let friendsChart = null;
+    let saveDebounceTimer = null;
+
+    function cssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    /* =========================================================================
+       MODE & PERSISTENCE
+       ========================================================================= */
+    function setDisplayMode(mode) {
+      APP_STATE.mode = mode === 'teacher' ? 'teacher' : 'student';
+      const isTeacher = APP_STATE.mode === 'teacher';
+      document.body.classList.toggle('teacher-mode', isTeacher);
+
+      const btnStudent = document.getElementById('btn-mode-student');
+      const btnTeacher = document.getElementById('btn-mode-teacher');
+      if (btnStudent) btnStudent.setAttribute('aria-pressed', String(!isTeacher));
+      if (btnTeacher) btnTeacher.setAttribute('aria-pressed', String(isTeacher));
+
+      const alignDetails = document.getElementById('teacher-alignment-details');
+      if (alignDetails && isTeacher) {
+        alignDetails.open = true;
+      }
+
+      const sumVisual = document.getElementById('summary-visual-wrap');
+      if (sumVisual) {
+        sumVisual.style.display = (isTeacher || APP_STATE.completed.summary) ? 'block' : 'none';
+      }
+
+      updateFriendsChart();
+      scheduleSaveState();
+    }
+
+    function collectAnswersFromDOM() {
+      const readVal = function (id) {
+        const el = document.getElementById(id);
+        return el ? el.value : '';
+      };
+      APP_STATE.answers.m1Expr = readVal('m1-expr-input');
+      APP_STATE.answers.m1Balance = readVal('m1-balance-input');
+      APP_STATE.answers.m2a = readVal('m2-a-input');
+      APP_STATE.answers.m2b = readVal('m2-b-input');
+      APP_STATE.answers.m2c = readVal('m2-c-input');
+      APP_STATE.answers.m3Expr = readVal('m3-expr-input');
+      APP_STATE.answers.m3Val = readVal('m3-val-input');
+      APP_STATE.answers.m3Enough = readVal('m3-enough-select');
+      APP_STATE.answers.m4Sum = readVal('m4-sum-input');
+      APP_STATE.answers.m4Mean = readVal('m4-mean-input');
+      APP_STATE.answers.sumWeekly = readVal('sum-weekly-input');
+      APP_STATE.answers.sumTotal = readVal('sum-total-input');
+      APP_STATE.answers.openStrategy = readVal('open-strategy-select');
+      APP_STATE.answers.openText = readVal('open-text-input');
+    }
+
+    function applyAnswersToDOM() {
+      const setVal = function (id, val) {
+        const el = document.getElementById(id);
+        if (el) el.value = val !== undefined && val !== null ? String(val) : '';
+      };
+      setVal('m1-expr-input', APP_STATE.answers.m1Expr);
+      setVal('m1-balance-input', APP_STATE.answers.m1Balance);
+      setVal('m2-a-input', APP_STATE.answers.m2a);
+      setVal('m2-b-input', APP_STATE.answers.m2b);
+      setVal('m2-c-input', APP_STATE.answers.m2c);
+      setVal('m3-expr-input', APP_STATE.answers.m3Expr);
+      setVal('m3-val-input', APP_STATE.answers.m3Val);
+      setVal('m3-enough-select', APP_STATE.answers.m3Enough);
+      setVal('m4-sum-input', APP_STATE.answers.m4Sum);
+      setVal('m4-mean-input', APP_STATE.answers.m4Mean);
+      setVal('sum-weekly-input', APP_STATE.answers.sumWeekly);
+      setVal('sum-total-input', APP_STATE.answers.sumTotal);
+      setVal('open-strategy-select', APP_STATE.answers.openStrategy);
+      setVal('open-text-input', APP_STATE.answers.openText);
+    }
+
+    function onStudentInputChange() {
+      collectAnswersFromDOM();
+      scheduleSaveState();
+    }
+
+    function scheduleSaveState() {
+      if (saveDebounceTimer) clearTimeout(saveDebounceTimer);
+      saveDebounceTimer = setTimeout(function () {
+        persistStateNow();
+      }, 250);
+    }
+
+    async function persistStateNow() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(APP_STATE);
+        }
+      } catch (err) {
+        /* Fail softly in preview */
+      }
+    }
+
+    function updateProgressUI() {
+      const keys = Object.keys(APP_STATE.completed);
+      let doneCount = 0;
+      for (let i = 0; i < keys.length; i++) {
+        if (APP_STATE.completed[keys[i]]) doneCount++;
+      }
+
+      const badge = document.getElementById('progress-badge');
+      if (badge) {
+        badge.textContent = `התקדמות: ${doneCount} / 6 משימות`;
+      }
+
+      const statusMap = [
+        { key: 'm1', stamp: 'm1-status-stamp', nav: 'nav-m1', doneText: 'הושלם בהצלחה' },
+        { key: 'm2', stamp: 'm2-status-stamp', nav: 'nav-m2', doneText: 'הושלם בהצלחה' },
+        { key: 'm3', stamp: 'm3-status-stamp', nav: 'nav-m3', doneText: 'הושלם בהצלחה' },
+        { key: 'm4', stamp: 'm4-status-stamp', nav: 'nav-m4', doneText: 'הושלם בהצלחה' },
+        { key: 'summary', stamp: 'summary-status-stamp', nav: 'nav-summary', doneText: 'הושלם בהצלחה' },
+        { key: 'open', stamp: 'open-status-stamp', nav: 'nav-open', doneText: 'נשמר' }
+      ];
+
+      for (let i = 0; i < statusMap.length; i++) {
+        const item = statusMap[i];
+        const isDone = Boolean(APP_STATE.completed[item.key]);
+        const stampEl = document.getElementById(item.stamp);
+        if (stampEl) {
+          stampEl.textContent = isDone ? item.doneText : (item.key === 'open' ? 'טרם נשמר' : 'טרם הושלם');
+          stampEl.style.background = isDone ? 'var(--positive)' : 'var(--primary)';
+        }
+        const navEl = document.getElementById(item.nav);
+        if (navEl) {
+          navEl.classList.toggle('is-done', isDone);
+        }
+      }
+    }
+
+    function showFeedback(id, type, message) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      box.className = 'feedback-box is-visible ' + (type === 'success' ? 'is-success' : type === 'error' ? 'is-error' : 'is-info');
+      box.textContent = message;
+    }
+
+    /* =========================================================================
+       SAFE ARITHMETIC & ALGEBRAIC PARSERS (NO EVAL)
+       ========================================================================= */
+    function safeEvaluateMath(rawInput, xValue) {
+      if (!rawInput || typeof rawInput !== 'string') return NaN;
+      let s = rawInput.trim();
+      if (!s) return NaN;
+
+      // Normalize Hebrew/math variants: colon -> /, × or · -> *, superscript 4 -> ^4
+      s = s.replace(/:/g, '/')
+           .replace(/×/g, '*')
+           .replace(/·/g, '*')
+           .replace(/−/g, '-')
+           .replace(/⁴/g, '^4')
+           .replace(/\s+/g, '');
+
+      // Implicit multiplication like 25x or 2(3) or (2)(3)
+      if (typeof xValue === 'number') {
+        s = s.replace(/(\d)(x)/gi, '$1*$2')
+             .replace(/(\))(x)/gi, '$1*$2')
+             .replace(/(x)(\()/gi, '$1*$2')
+             .replace(/x/gi, '(' + String(xValue) + ')');
+      }
+      s = s.replace(/(\d)(\()/g, '$1*$2')
+           .replace(/(\))(\d)/g, '$1*$2')
+           .replace(/(\))(\()/g, '$1*$2');
+
+      // Validate characters strictly
+      if (/[^0-9+\-*/^().]/.test(s)) return NaN;
+
+      let pos = 0;
+
+      function peek() { return s[pos]; }
+      function consume() { return s[pos++]; }
+
+      function parseExpression() {
+        let val = parseTerm();
+        while (peek() === '+' || peek() === '-') {
+          const op = consume();
+          const right = parseTerm();
+          val = op === '+' ? val + right : val - right;
+        }
+        return val;
+      }
+
+      function parseTerm() {
+        let val = parsePower();
+        while (peek() === '*' || peek() === '/') {
+          const op = consume();
+          const right = parsePower();
+          if (op === '/' && right === 0) return NaN;
+          val = op === '*' ? val * right : val / right;
+        }
+        return val;
+      }
+
+      function parsePower() {
+        let base = parseUnary();
+        if (peek() === '^') {
+          consume();
+          const exp = parsePower();
+          return Math.pow(base, exp);
+        }
+        return base;
+      }
+
+      function parseUnary() {
+        if (peek() === '+') {
+          consume();
+          return parseUnary();
+        }
+        if (peek() === '-') {
+          consume();
+          return -parseUnary();
+        }
+        return parsePrimary();
+      }
+
+      function parsePrimary() {
+        if (peek() === '(') {
+          consume();
+          const val = parseExpression();
+          if (peek() !== ')') return NaN;
+          consume();
+          return val;
+        }
+        const start = pos;
+        let hasDot = false;
+        while (pos < s.length && ((s[pos] >= '0' && s[pos] <= '9') || (s[pos] === '.' && !hasDot))) {
+          if (s[pos] === '.') hasDot = true;
+          pos++;
+        }
+        if (start === pos) return NaN;
+        return parseFloat(s.slice(start, pos));
+      }
+
+      const result = parseExpression();
+      if (pos !== s.length || !Number.isFinite(result)) return NaN;
+      return result;
+    }
+
+    /* =========================================================================
+       MISSION 1: NUMERICAL LEDGER & CHECK
+       ========================================================================= */
+    function selectLedgerStep(stepIndex) {
+      const idx = Math.max(0, Math.min(LEDGER_STEPS.length - 1, Number(stepIndex) || 0));
+      APP_STATE.m1Step = idx;
+
+      const btns = document.querySelectorAll('#m1-ledger-steps .ledger-step-btn');
+      for (let i = 0; i < btns.length; i++) {
+        if (i === idx) {
+          btns[i].setAttribute('aria-current', 'step');
+        } else {
+          btns[i].removeAttribute('aria-current');
+        }
+      }
+
+      const step = LEDGER_STEPS[idx];
+      const numEl = document.getElementById('m1-step-num');
+      const txtEl = document.getElementById('m1-step-text');
+      if (numEl) numEl.textContent = String(idx + 1);
+      if (txtEl) txtEl.textContent = step.text;
+
+      // Update SVG axis
+      const mapX = function (v) { return 210 + v * 5; };
+      const px = mapX(step.prev);
+      const cx = mapX(step.curr);
+      const midX = (px + cx) / 2;
+      const arcY = idx === 0 ? 110 : 58;
+
+      const arc = document.getElementById('m1-jump-arc');
+      const prevDot = document.getElementById('m1-prev-dot');
+      const currDot = document.getElementById('m1-curr-dot');
+      const badgeBg = document.getElementById('m1-badge-bg');
+      const badgeVal = document.getElementById('m1-badge-val');
+
+      if (arc) arc.setAttribute('d', `M ${px} 110 Q ${midX} ${arcY} ${cx} 110`);
+      if (prevDot) {
+        prevDot.setAttribute('cx', String(px));
+        prevDot.style.opacity = idx === 0 ? '0' : '1';
+      }
+      if (currDot) currDot.setAttribute('cx', String(cx));
+      if (badgeBg) badgeBg.setAttribute('x', String(Math.max(20, Math.min(376, cx - 32))));
+      if (badgeVal) {
+        badgeVal.setAttribute('x', String(Math.max(52, Math.min(408, cx))));
+        const sign = step.curr > 0 ? '+' : '';
+        badgeVal.textContent = `${sign}${step.curr} ש"ח`;
+      }
+    }
+
+    function insertToken(inputId, token) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      const start = el.selectionStart || el.value.length;
+      const end = el.selectionEnd || el.value.length;
+      el.value = el.value.slice(0, start) + token + el.value.slice(end);
+      el.focus();
+      el.setSelectionRange(start + token.length, start + token.length);
+      onStudentInputChange();
+    }
+
+    function checkMission1() {
+      collectAnswersFromDOM();
+      const exprEl = document.getElementById('m1-expr-input');
+      const balEl = document.getElementById('m1-balance-input');
+      const exprVal = (APP_STATE.answers.m1Expr || '').trim();
+      const balVal = Number(APP_STATE.answers.m1Balance);
+
+      const evaluated = safeEvaluateMath(exprVal);
+      const hasMultipleOps = /[+\-*/:]/.test(exprVal) && (exprVal.includes('10') || exprVal.includes('80'));
+      const exprOk = Number.isFinite(evaluated) && Math.abs(evaluated - 22) < 1e-6 && hasMultipleOps;
+      const balOk = Number.isFinite(balVal) && balVal === 22 && APP_STATE.answers.m1Balance !== '';
+
+      if (exprEl) {
+        exprEl.classList.toggle('is-valid', exprOk);
+        exprEl.classList.toggle('is-invalid', !exprOk && exprVal.length > 0);
+      }
+      if (balEl) {
+        balEl.classList.toggle('is-valid', balOk);
+        balEl.classList.toggle('is-invalid', !balOk && APP_STATE.answers.m1Balance !== '');
+      }
+
+      if (exprOk && balOk) {
+        APP_STATE.completed.m1 = true;
+        showFeedback('m1-feedback', 'success', `מצוין! התרגיל מחושב ל־22 ש"ח והיתרה הסופית של דנה בסוף השבוע היא אכן 22 ש"ח.`);
+      } else if (!exprOk && balOk) {
+        APP_STATE.completed.m1 = false;
+        showFeedback('m1-feedback', 'error', `היתרה (22 ש"ח) נכונה! בדקו שוב את התרגיל המלא בסעיף א' — ודאו שמופיעים בו כל 4 השלבים: -10, 2^4, 3*(-8), ו־80:2.`);
+      } else {
+        APP_STATE.completed.m1 = false;
+        showFeedback('m1-feedback', 'error', `כמעט! בדקו את סדר הפעולות: תחילה חשבו את 2^4 (=16), את 3*(-8) (=-24), ואת 80:2 (=40), ורק אז חברו ל־(-10).`);
+      }
+
+      updateProgressUI();
+      persistStateNow();
+    }
+
+    /* =========================================================================
+       MISSION 2: GEOMETRY PENNANT LAB & CHECK
+       ========================================================================= */
+    function togglePennantFold() {
+      APP_STATE.m2Folded = !APP_STATE.m2Folded;
+      const stage = document.getElementById('m2-svg-stage');
+      const btn = document.getElementById('btn-toggle-fold');
+      if (stage) stage.classList.toggle('pennant-folded', APP_STATE.m2Folded);
+      if (btn) {
+        btn.textContent = APP_STATE.m2Folded ? `פתח את הקיפול חזרה` : `קפל את דגלון ב' לאורך חוצה הזווית`;
+      }
+      scheduleSaveState();
+    }
+
+    function updatePennantAngle(degVal) {
+      const deg = Math.max(20, Math.min(120, Number(degVal) || 40));
+      APP_STATE.m2Angle = deg;
+
+      const readout = document.getElementById('m2-slider-readout');
+      if (readout) readout.textContent = `${deg}°`;
+
+      const svgAngle = document.getElementById('svg-d-angle');
+      if (svgAngle) svgAngle.textContent = `${deg}°`;
+
+      // Adjust visual base width EF dynamically around center x=345, height=190 (y=45..235)
+      const halfRad = (deg / 2) * (Math.PI / 180);
+      const halfBase = Math.max(40, Math.min(120, Math.round(190 * Math.tan(halfRad) * 0.72)));
+      const xLeft = 345 - halfBase;
+      const xRight = 345 + halfBase;
+
+      const pLeft = document.getElementById('pennant-b-left');
+      const pRight = document.getElementById('pennant-b-right');
+      if (pLeft) pLeft.setAttribute('points', `${xLeft},48 345,45 345,235`);
+      if (pRight) pRight.setAttribute('points', `345,45 ${xRight},48 345,235`);
+
+      const lblE = document.getElementById('lbl-e');
+      const lblF = document.getElementById('lbl-f');
+      if (lblE) lblE.setAttribute('x', String(xLeft - 10));
+      if (lblF) lblF.setAttribute('x', String(xRight + 2));
+
+      // Keep equal-leg tick marks centered on segments DE and DF
+      const midEx = (xLeft + 345) / 2;
+      const midFx = (xRight + 345) / 2;
+      const midY = (48 + 235) / 2;
+      const tDe1 = document.getElementById('tick-de-1');
+      const tDe2 = document.getElementById('tick-de-2');
+      const tDf1 = document.getElementById('tick-df-1');
+      const tDf2 = document.getElementById('tick-df-2');
+      if (tDe1) {
+        tDe1.setAttribute('x1', String(midEx - 6));
+        tDe1.setAttribute('y1', String(midY - 1));
+        tDe1.setAttribute('x2', String(midEx + 6));
+        tDe1.setAttribute('y2', String(midY - 7));
+      }
+      if (tDe2) {
+        tDe2.setAttribute('x1', String(midEx - 3));
+        tDe2.setAttribute('y1', String(midY + 6));
+        tDe2.setAttribute('x2', String(midEx + 9));
+        tDe2.setAttribute('y2', String(midY));
+      }
+      if (tDf1) {
+        tDf1.setAttribute('x1', String(midFx - 6));
+        tDf1.setAttribute('y1', String(midY - 7));
+        tDf1.setAttribute('x2', String(midFx + 6));
+        tDf1.setAttribute('y2', String(midY - 1));
+      }
+      if (tDf2) {
+        tDf2.setAttribute('x1', String(midFx - 9));
+        tDf2.setAttribute('y1', String(midY));
+        tDf2.setAttribute('x2', String(midFx + 3));
+        tDf2.setAttribute('y2', String(midY + 6));
+      }
+
+      const caption = document.getElementById('m2-lab-caption');
+      if (caption) {
+        if (deg === 40) {
+          caption.textContent = `הדגלון מכוון לנתוני השאלה (40°). קפלו אותו כדי לראות איך חוצה הזווית יוצר קו אמצע סימטרי.`;
+        } else {
+          const baseAng = (180 - deg) / 2;
+          const halfAng = deg / 2;
+          caption.textContent = `מצב חקירה (${deg}°): במצב זה כל זווית בסיס היא ${baseAng}° וכל זווית בקיפול היא ${halfAng}°. (חזרו ל־40° עבור השאלה)`;
+        }
+      }
+      scheduleSaveState();
+    }
+
+    function resetPennantAngle() {
+      const slider = document.getElementById('m2-angle-slider');
+      if (slider) slider.value = '40';
+      updatePennantAngle(40);
+    }
+
+    function checkMission2() {
+      collectAnswersFromDOM();
+      const aEl = document.getElementById('m2-a-input');
+      const bEl = document.getElementById('m2-b-input');
+      const cEl = document.getElementById('m2-c-input');
+
+      const aOk = APP_STATE.answers.m2a !== '' && Number(APP_STATE.answers.m2a) === 60;
+      const bOk = APP_STATE.answers.m2b !== '' && Number(APP_STATE.answers.m2b) === 70;
+      const cOk = APP_STATE.answers.m2c !== '' && Number(APP_STATE.answers.m2c) === 20;
+
+      if (aEl) {
+        aEl.classList.toggle('is-valid', aOk);
+        aEl.classList.toggle('is-invalid', !aOk && APP_STATE.answers.m2a !== '');
+      }
+      if (bEl) {
+        bEl.classList.toggle('is-valid', bOk);
+        bEl.classList.toggle('is-invalid', !bOk && APP_STATE.answers.m2b !== '');
+      }
+      if (cEl) {
+        cEl.classList.toggle('is-valid', cOk);
+        cEl.classList.toggle('is-invalid', !cOk && APP_STATE.answers.m2c !== '');
+      }
+
+      if (aOk && bOk && cOk) {
+        APP_STATE.completed.m2 = true;
+        showFeedback('m2-feedback', 'success', `כל הכבוד! בדגלון שווה הצלעות כל זווית היא 60°, בדגלון שווה השוקיים זוויות הבסיס הן 70° כל אחת, וחוצה הזווית בקודקוד D יוצר שתי זוויות של 20°.`);
+      } else {
+        APP_STATE.completed.m2 = false;
+        const hints = [];
+        if (!aOk) hints.push(`סעיף א': במשולש שווה צלעות שלוש הזוויות שוות (180° : 3)`);
+        if (!bOk) hints.push(`סעיף ב': הפחיתו 40° מ־180° וחלקו ב־2`);
+        if (!cOk) hints.push(`סעיף ג': חוצה זווית מחלק את 40° לשני חלקים שווים`);
+        showFeedback('m2-feedback', 'error', `בדקו שוב: ${hints.join(' · ')}.`);
+      }
+
+      updateProgressUI();
+      persistStateNow();
+    }
+
+    /* =========================================================================
+       MISSION 3: ALGEBRAIC SAVINGS & CHART.JS
+       ========================================================================= */
+    function updateSavingsExplorer(weekVal) {
+      const w = Math.max(0, Math.min(10, Number(weekVal) || 0));
+      APP_STATE.m3Week = w;
+
+      const slider = document.getElementById('m3-week-slider');
+      if (slider) slider.value = String(w);
+
+      const total = 50 + 25 * w;
+      const gap = Math.max(0, 200 - total);
+
+      const rEl = document.getElementById('m3-week-readout');
+      const nEl = document.getElementById('m3-week-num');
+      const tEl = document.getElementById('m3-week-total');
+      const gEl = document.getElementById('m3-week-gap');
+
+      if (rEl) rEl.textContent = `${w} שבועות`;
+      if (nEl) nEl.textContent = String(w);
+      if (tEl) tEl.textContent = `${total} ש"ח`;
+      if (gEl) gEl.textContent = gap === 0 && total >= 200 ? `היעד הושג!` : `${gap} ש"ח`;
+
+      updateSavingsChart();
+      scheduleSaveState();
+    }
+
+    function updateSavingsChart() {
+      const canvas = document.getElementById('m3-savings-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const weeks = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      const labels = weeks.map(function (w) { return `שבוע ${w}`; });
+      const values = weeks.map(function (w) { return 50 + 25 * w; });
+      const targetLine = weeks.map(function () { return 200; });
+
+      const cPrimary = cssToken('--data-1');
+      const cMagenta = cssToken('--data-2');
+      const cYellow = cssToken('--primary-container');
+      const cOutline = cssToken('--outline');
+      const cVariant = cssToken('--outline-variant');
+      const cText = cssToken('--on-surface');
+
+      const barColors = weeks.map(function (w) {
+        return w === APP_STATE.m3Week ? cMagenta : cPrimary;
+      });
+
+      if (savingsChart) {
+        savingsChart.data.datasets[0].backgroundColor = barColors;
+        savingsChart.update();
+        return;
+      }
+
+      savingsChart = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `סכום בקופה (ש"ח)`,
+              data: values,
+              backgroundColor: barColors,
+              borderColor: cOutline,
+              borderWidth: 2,
+              borderRadius: 4,
+              order: 2
+            },
+            {
+              type: 'line',
+              label: `יעד האוזניות (200 ש"ח)`,
+              data: targetLine,
+              borderColor: cMagenta,
+              backgroundColor: cYellow,
+              borderWidth: 3,
+              borderDash: [8, 5],
+              pointRadius: 0,
+              fill: false,
+              order: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: {
+                color: cText,
+                font: { family: 'Heebo', weight: '700', size: 12 }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: cText, font: { family: 'Heebo', weight: '700', size: 11 } },
+              border: { color: cOutline, width: 2 }
+            },
+            y: {
+              beginAtZero: true,
+              suggestedMax: 300,
+              grid: { color: cVariant },
+              ticks: { color: cText, font: { family: 'Space Mono', size: 11 } },
+              border: { color: cOutline, width: 2 }
+            }
+          }
+        }
+      });
+    }
+
+    function checkMission3() {
+      collectAnswersFromDOM();
+      const exprEl = document.getElementById('m3-expr-input');
+      const valEl = document.getElementById('m3-val-input');
+      const selEl = document.getElementById('m3-enough-select');
+
+      const rawExpr = (APP_STATE.answers.m3Expr || '').trim();
+      const hasX = /x/i.test(rawExpr);
+      const testPoints = [0, 1, 6, 10];
+      let exprOk = hasX;
+      for (let i = 0; i < testPoints.length && exprOk; i++) {
+        const x = testPoints[i];
+        const v = safeEvaluateMath(rawExpr, x);
+        if (!Number.isFinite(v) || Math.abs(v - (50 + 25 * x)) > 1e-6) {
+          exprOk = false;
+        }
+      }
+
+      const valOk = APP_STATE.answers.m3Val !== '' && Number(APP_STATE.answers.m3Val) === 200;
+      const selOk = APP_STATE.answers.m3Enough === 'yes';
+
+      if (exprEl) {
+        exprEl.classList.toggle('is-valid', exprOk);
+        exprEl.classList.toggle('is-invalid', !exprOk && rawExpr.length > 0);
+      }
+      if (valEl) {
+        valEl.classList.toggle('is-valid', valOk);
+        valEl.classList.toggle('is-invalid', !valOk && APP_STATE.answers.m3Val !== '');
+      }
+
+      if (exprOk && valOk && selOk) {
+        APP_STATE.completed.m3 = true;
+        showFeedback('m3-feedback', 'success', `מצוין! הביטוי האלגברי הוא 50 + 25x, ובהצבת x = 6 מקבלים בדיוק 200 ש"ח — מספיק לקניית האוזניות!`);
+      } else {
+        APP_STATE.completed.m3 = false;
+        const msgs = [];
+        if (!exprOk) msgs.push(`בסעיף א' כתבו ביטוי עם המשתנה x (הסכום ההתחלתי 50 ועוד 25 כפול x)`);
+        if (!valOk) msgs.push(`בסעיף ב' הציבו x = 6 בביטוי: 50 + 25 × 6`);
+        if (!selOk) msgs.push(`בחרו אם 200 ש"ח מספיקים לאוזניות`);
+        showFeedback('m3-feedback', 'error', `${msgs.join(' · ')}.`);
+      }
+
+      updateProgressUI();
+      persistStateNow();
+    }
+
+    /* =========================================================================
+       MISSION 4: UNCERTAINTY (MEAN) & CHART.JS
+       ========================================================================= */
+    function updateFriendsChart() {
+      const canvas = document.getElementById('m4-friends-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const showMean = APP_STATE.mode === 'teacher' || APP_STATE.completed.m4;
+      const labels = ['חבר 1', 'חבר 2', 'חבר 3', 'חבר 4 (חריג)', 'חבר 5'];
+      const values = [20, 35, 25, 60, 10];
+      const meanLine = [30, 30, 30, 30, 30];
+
+      const cBlue = cssToken('--data-1');
+      const cMagenta = cssToken('--data-2');
+      const cNavy = cssToken('--data-3');
+      const cOutline = cssToken('--outline');
+      const cVariant = cssToken('--outline-variant');
+      const cText = cssToken('--on-surface');
+
+      const barColors = [cBlue, cBlue, cBlue, cMagenta, cBlue];
+
+      const datasets = [
+        {
+          label: `דמי כיס שבועיים (ש"ח)`,
+          data: values,
+          backgroundColor: barColors,
+          borderColor: cOutline,
+          borderWidth: 2,
+          borderRadius: 4,
+          order: 2
+        }
+      ];
+
+      if (showMean) {
+        datasets.push({
+          type: 'line',
+          label: `ממוצע הקבוצה (30 ש"ח)`,
+          data: meanLine,
+          borderColor: cNavy,
+          borderWidth: 3,
+          borderDash: [7, 5],
+          pointRadius: 0,
+          fill: false,
+          order: 1
+        });
+      }
+
+      const noteEl = document.getElementById('m4-chart-note');
+      if (noteEl) {
+        noteEl.textContent = showMean
+          ? `שימו לב לקו הממוצע (30 ש"ח): 3 מתוך 5 חברים מקבלים פחות מהממוצע, כי חבר 4 מקבל 60 ש"ח ומושך את הממוצע כלפי מעלה.`
+          : `לאחר חישוב נכון של הממוצע (או במצב מורה) יופיע קו הממוצע על הגרף.`;
+      }
+
+      if (friendsChart) {
+        friendsChart.data.datasets = datasets;
+        friendsChart.update();
+        return;
+      }
+
+      friendsChart = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: datasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: {
+                color: cText,
+                font: { family: 'Heebo', weight: '700', size: 12 }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: cText, font: { family: 'Heebo', weight: '700', size: 11 } },
+              border: { color: cOutline, width: 2 }
+            },
+            y: {
+              beginAtZero: true,
+              suggestedMax: 70,
+              grid: { color: cVariant },
+              ticks: { color: cText, font: { family: 'Space Mono', size: 11 } },
+              border: { color: cOutline, width: 2 }
+            }
+          }
+        }
+      });
+    }
+
+    function checkMission4() {
+      collectAnswersFromDOM();
+      const sumEl = document.getElementById('m4-sum-input');
+      const meanEl = document.getElementById('m4-mean-input');
+
+      const sumProvided = APP_STATE.answers.m4Sum !== '';
+      const sumOk = !sumProvided || Number(APP_STATE.answers.m4Sum) === 150;
+      const meanOk = APP_STATE.answers.m4Mean !== '' && Number(APP_STATE.answers.m4Mean) === 30;
+
+      if (sumEl && sumProvided) {
+        sumEl.classList.toggle('is-valid', sumOk);
+        sumEl.classList.toggle('is-invalid', !sumOk);
+      }
+      if (meanEl) {
+        meanEl.classList.toggle('is-valid', meanOk);
+        meanEl.classList.toggle('is-invalid', !meanOk && APP_STATE.answers.m4Mean !== '');
+      }
+
+      if (meanOk && sumOk) {
+        APP_STATE.completed.m4 = true;
+        showFeedback('m4-feedback', 'success', `נכון מאוד! סכום דמי הכיס הוא 150 ש"ח, וכשמחלקים ב־5 חברים מקבלים ממוצע של 30 ש"ח לשבוע. הביטו בגרף וראו איך קו הממוצע עובר מעל 3 מהחברים.`);
+      } else {
+        APP_STATE.completed.m4 = false;
+        showFeedback('m4-feedback', 'error', `בדקו שוב: חברו 20 + 35 + 25 + 60 + 10 (= 150), ואז חלקו ב־5 חברים.`);
+      }
+
+      updateFriendsChart();
+      updateProgressUI();
+      persistStateNow();
+    }
+
+    /* =========================================================================
+       SUMMARY QUESTION
+       ========================================================================= */
+    function renderSummaryWeekBlocks() {
+      const container = document.getElementById('summary-week-blocks');
+      if (!container) return;
+      let html = '';
+      for (let w = 1; w <= 6; w++) {
+        html += `<div class="week-card">
+          <span class="kpi-label">שבוע ${w} (30 ש"ח)</span>
+          <div class="bar-split" aria-hidden="true">
+            <div class="bar-save" style="width: 83.3%;"></div>
+            <div class="bar-spend" style="width: 16.7%;"></div>
+          </div>
+          <span style="font-size: 0.85rem; font-weight: 700;">חיסכון: 25 · בזבוזים: 5</span>
+        </div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function checkSummary() {
+      collectAnswersFromDOM();
+      const wEl = document.getElementById('sum-weekly-input');
+      const tEl = document.getElementById('sum-total-input');
+
+      const wOk = APP_STATE.answers.sumWeekly !== '' && Number(APP_STATE.answers.sumWeekly) === 5;
+      const tOk = APP_STATE.answers.sumTotal !== '' && Number(APP_STATE.answers.sumTotal) === 30;
+
+      if (wEl) {
+        wEl.classList.toggle('is-valid', wOk);
+        wEl.classList.toggle('is-invalid', !wOk && APP_STATE.answers.sumWeekly !== '');
+      }
+      if (tEl) {
+        tEl.classList.toggle('is-valid', tOk);
+        tEl.classList.toggle('is-invalid', !tOk && APP_STATE.answers.sumTotal !== '');
+      }
+
+      if (wOk && tOk) {
+        APP_STATE.completed.summary = true;
+        showFeedback('summary-feedback', 'success', `בול! מתוך 30 ש"ח ממוצע שבועי, אחרי שמכניסים 25 ש"ח לחיסכון נשארים 5 ש"ח לבזבוזים בכל שבוע — וב־6 שבועות זה מצטבר ל־30 ש"ח לבזבוזים!`);
+        const wrap = document.getElementById('summary-visual-wrap');
+        if (wrap) wrap.style.display = 'block';
+      } else {
+        APP_STATE.completed.summary = false;
+        showFeedback('summary-feedback', 'error', `בדקו שוב: הפחיתו 25 ש"ח חיסכון מהממוצע של משימה 4 (30 ש"ח), ואז הכפילו ב־6 שבועות.`);
+      }
+
+      updateProgressUI();
+      persistStateNow();
+    }
+
+    /* =========================================================================
+       OPEN QUESTION SIMULATOR & SAVE
+       ========================================================================= */
+    function updateOpenSimulator() {
+      const saveEl = document.getElementById('open-save-slider');
+      const m1El = document.getElementById('open-use-m1');
+      const extraEl = document.getElementById('open-extra-input');
+
+      const saveWeekly = saveEl ? Math.max(5, Math.min(20, Number(saveEl.value) || 20)) : 20;
+      const useM1 = m1El ? Boolean(m1El.checked) : false;
+      const extra = extraEl ? Math.max(0, Math.min(150, Number(extraEl.value) || 0)) : 0;
+
+      APP_STATE.openSim = { saveWeekly: saveWeekly, useM1: useM1, extra: extra };
+
+      const saveReadout = document.getElementById('open-save-readout');
+      if (saveReadout) saveReadout.textContent = `${saveWeekly} ש"ח/שבוע`;
+
+      const startAmount = 50 + (useM1 ? 22 : 0) + extra;
+      const remaining = Math.max(0, 200 - startAmount);
+      const exactWeeks = remaining / saveWeekly;
+      const ceilWeeks = Math.ceil(exactWeeks);
+      const spendWeekly = 20 - saveWeekly;
+
+      const exprEl = document.getElementById('open-new-expr');
+      const timeEl = document.getElementById('open-time-result');
+      const spendEl = document.getElementById('open-spend-result');
+
+      if (exprEl) exprEl.textContent = `${startAmount} + ${saveWeekly}x`;
+      if (timeEl) {
+        if (remaining === 0) {
+          timeEl.textContent = `היעד (200 ש"ח) כבר הושג מההתחלה!`;
+        } else {
+          const roundedExact = Number.isInteger(exactWeeks) ? String(exactWeeks) : exactWeeks.toFixed(1);
+          timeEl.textContent = `הזמן להגיע ל־200 ש"ח: ${roundedExact} שבועות (תוכל לקנות בשבוע ה־${ceilWeeks})`;
+        }
+      }
+      if (spendEl) {
+        spendEl.textContent = `כסף שנשאר לבזבוזים בכל שבוע (מתוך 20 ש"ח): ${spendWeekly} ש"ח.`;
+      }
+
+      scheduleSaveState();
+    }
+
+    function saveOpenAnswer() {
+      collectAnswersFromDOM();
+      const strat = APP_STATE.answers.openStrategy;
+      const text = (APP_STATE.answers.openText || '').trim();
+
+      if (!strat && text.length < 10) {
+        APP_STATE.completed.open = false;
+        showFeedback('open-feedback', 'error', `בחרו כיוון פתרון וכתבו הסבר קצר (לפחות משפט אחד) כיצד השינוי משפיע על הזמן או הסכומים.`);
+        updateProgressUI();
+        return;
+      }
+
+      APP_STATE.completed.open = true;
+      showFeedback('open-feedback', 'success', `התשובה הפתוחה והנימוק נשמרו! תוכלו גם לייצא את כל דף התשובות בלחיצה על "ייצוא תשובות" למעלה.`);
+      updateProgressUI();
+      persistStateNow();
+    }
+
+    /* =========================================================================
+       EXPORT & TWO-STEP INLINE RESET
+       ========================================================================= */
+    function exportStudentSummary() {
+      collectAnswersFromDOM();
+      const lines = [
+        `משימה: מנהלים את דמי הכיס! (כיתה ז')`,
+        `========================================`,
+        `משימה 1 (תחום מספרי):`,
+        `א. תרגיל: ${APP_STATE.answers.m1Expr || '(לא מולא)'}`,
+        `ב. יתרה בסוף השבוע: ${APP_STATE.answers.m1Balance || '(לא מולא)'} ש"ח`,
+        ``,
+        `משימה 2 (תחום גאומטרי):`,
+        `א. זווית בדגלון א': ${APP_STATE.answers.m2a || '(לא מולא)'}°`,
+        `ב. זווית בסיס בדגלון ב': ${APP_STATE.answers.m2b || '(לא מולא)'}°`,
+        `ג. זוויות בקיפול בקודקוד D: ${APP_STATE.answers.m2c || '(לא מולא)'}°`,
+        ``,
+        `משימה 3 (תחום אלגברי):`,
+        `א. ביטוי אלגברי: ${APP_STATE.answers.m3Expr || '(לא מולא)'}`,
+        `ב. סכום ב-x=6: ${APP_STATE.answers.m3Val || '(לא מולא)'} ש"ח | מספיק? ${APP_STATE.answers.m3Enough || '(לא נבחר)'}`,
+        ``,
+        `משימה 4 (תחום אי-ודאות):`,
+        `סכום הקבוצה: ${APP_STATE.answers.m4Sum || '(לא מולא)'} ש"ח | ממוצע: ${APP_STATE.answers.m4Mean || '(לא מולא)'} ש"ח`,
+        ``,
+        `שאלת סיכום:`,
+        `בזבוזים לשבוע: ${APP_STATE.answers.sumWeekly || '(לא מולא)'} ש"ח | סה"כ ל-6 שבועות: ${APP_STATE.answers.sumTotal || '(לא מולא)'} ש"ח`,
+        ``,
+        `שאלה פתוחה:`,
+        `אסטרטגיה: ${APP_STATE.answers.openStrategy || '(לא נבחר)'}`,
+        `הסבר: ${APP_STATE.answers.openText || '(לא מולא)'}`
+      ];
+      const content = lines.join('\n');
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+          window.notebookAppApi.triggerFileDownload({
+            content: content,
+            contentType: 'text/plain',
+            encoding: 'UTF-8',
+            filename: 'dana-pocket-money-answers.txt'
+          });
+        } else {
+          const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'dana-pocket-money-answers.txt';
+          a.click();
+          URL.revokeObjectURL(url);
+        }
+      } catch (err) {
+        /* Safe fallback */
+      }
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'לחצו שוב לאיפוס';
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'איפוס';
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = 'false';
+      btn.textContent = 'איפוס';
+
+      Object.keys(APP_STATE.answers).forEach(function (k) {
+        APP_STATE.answers[k] = '';
+      });
+      Object.keys(APP_STATE.completed).forEach(function (k) {
+        APP_STATE.completed[k] = false;
+      });
+      APP_STATE.m1Step = 0;
+      APP_STATE.m2Folded = false;
+      APP_STATE.m2Angle = 40;
+      APP_STATE.m3Week = 4;
+      APP_STATE.openSim = { saveWeekly: 20, useM1: false, extra: 0 };
+
+      applyAnswersToDOM();
+
+      const inputs = document.querySelectorAll('.text-input');
+      for (let i = 0; i < inputs.length; i++) {
+        inputs[i].classList.remove('is-valid', 'is-invalid');
+      }
+      const feedbacks = document.querySelectorAll('.feedback-box');
+      for (let i = 0; i < feedbacks.length; i++) {
+        feedbacks[i].classList.remove('is-visible');
+        feedbacks[i].textContent = '';
+      }
+
+      const stage = document.getElementById('m2-svg-stage');
+      if (stage) stage.classList.remove('pennant-folded');
+      const foldBtn = document.getElementById('btn-toggle-fold');
+      if (foldBtn) foldBtn.textContent = `קפל את דגלון ב' לאורך חוצה הזווית`;
+
+      const m1Chk = document.getElementById('open-use-m1');
+      if (m1Chk) m1Chk.checked = false;
+      const openSlider = document.getElementById('open-save-slider');
+      if (openSlider) openSlider.value = '20';
+      const openExtra = document.getElementById('open-extra-input');
+      if (openExtra) openExtra.value = '0';
+
+      const sumWrap = document.getElementById('summary-visual-wrap');
+      if (sumWrap) sumWrap.style.display = APP_STATE.mode === 'teacher' ? 'block' : 'none';
+
+      selectLedgerStep(0);
+      resetPennantAngle();
+      updateSavingsExplorer(4);
+      updateFriendsChart();
+      updateOpenSimulator();
+      updateProgressUI();
+      persistStateNow();
+    }
+
+    /* =========================================================================
+       INIT & SCROLL REVEAL
+       ========================================================================= */
+    function initScrollReveal() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) {
+        for (let i = 0; i < sections.length; i++) {
+          sections[i].classList.add('is-visible');
+        }
+        return;
+      }
+
+      const observer = new IntersectionObserver(function (entries) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('is-visible');
+            observer.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.08 });
+
+      for (let i = 0; i < sections.length; i++) {
+        observer.observe(sections[i]);
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.mode) APP_STATE.mode = saved.mode;
+            if (typeof saved.m1Step === 'number') APP_STATE.m1Step = saved.m1Step;
+            if (typeof saved.m2Folded === 'boolean') APP_STATE.m2Folded = saved.m2Folded;
+            if (typeof saved.m2Angle === 'number') APP_STATE.m2Angle = saved.m2Angle;
+            if (typeof saved.m3Week === 'number') APP_STATE.m3Week = saved.m3Week;
+            if (saved.openSim && typeof saved.openSim === 'object') {
+              APP_STATE.openSim = Object.assign(APP_STATE.openSim, saved.openSim);
+            }
+            if (saved.answers && typeof saved.answers === 'object') {
+              APP_STATE.answers = Object.assign(APP_STATE.answers, saved.answers);
+            }
+            if (saved.completed && typeof saved.completed === 'object') {
+              APP_STATE.completed = Object.assign(APP_STATE.completed, saved.completed);
+            }
+          }
+        }
+      } catch (err) {
+        /* Fallback cleanly to defaults */
+      }
+
+      applyAnswersToDOM();
+      renderSummaryWeekBlocks();
+
+      // Restore interactive visuals
+      selectLedgerStep(APP_STATE.m1Step);
+      const sliderAngle = document.getElementById('m2-angle-slider');
+      if (sliderAngle) sliderAngle.value = String(APP_STATE.m2Angle);
+      updatePennantAngle(APP_STATE.m2Angle);
+
+      const stage = document.getElementById('m2-svg-stage');
+      const foldBtn = document.getElementById('btn-toggle-fold');
+      if (stage) stage.classList.toggle('pennant-folded', APP_STATE.m2Folded);
+      if (foldBtn && APP_STATE.m2Folded) foldBtn.textContent = `פתח את הקיפול חזרה`;
+
+      const saveSlider = document.getElementById('open-save-slider');
+      const useM1Chk = document.getElementById('open-use-m1');
+      const extraInp = document.getElementById('open-extra-input');
+      if (saveSlider) saveSlider.value = String(APP_STATE.openSim.saveWeekly);
+      if (useM1Chk) useM1Chk.checked = Boolean(APP_STATE.openSim.useM1);
+      if (extraInp) extraInp.value = String(APP_STATE.openSim.extra);
+
+      updateOpenSimulator();
+      updateSavingsExplorer(APP_STATE.m3Week);
+      setDisplayMode(APP_STATE.mode);
+      updateProgressUI();
+
+      // Render math & icons
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      initScrollReveal();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        /* Ignore if standalone */
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
